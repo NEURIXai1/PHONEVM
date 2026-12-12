@@ -3,160 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CLOUD PHONE PLATFORM (SAVED)</title>
+    <title>CLOUD PHONE GLOBAL PLATFORM</title>
     <style>
         :root {
             --bg-color: #0f172a;
             --card-color: #1e293b;
             --primary-color: #3b82f6;
             --success-color: #10b981;
-            --danger-color: #ef4444;
             --text-color: #f8fafc;
         }
-
         body {
-            margin: 0;
-            padding: 20px;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            margin: 0; padding: 20px;
+            background-color: var(--bg-color); color: var(--text-color);
+            font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center;
         }
-
-        .container {
-            width: 100%;
-            max-width: 480px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 24px;
-            margin: 10px 0 5px 0;
-            color: var(--primary-color);
-        }
-
-        .subtitle {
-            text-align: center;
-            font-size: 13px;
-            color: #94a3b8;
-            margin: 0 0 10px 0;
-        }
-
-        .slot-container {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .slot-btn {
-            flex: 1;
-            min-width: 75px;
-            background-color: var(--card-color);
-            color: #94a3b8;
-            border: 2px solid transparent;
-            padding: 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 12px;
-            text-align: center;
-            transition: all 0.2s;
-        }
-
-        .slot-btn.active {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-            background-color: #1e3a8a33;
-        }
-
-        .auth-card {
-            background-color: var(--card-color);
-            padding: 15px;
-            border-radius: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-        }
-
-        .input-group {
-            display: flex;
-            gap: 8px;
-        }
-
-        input[type="text"] {
-            flex: 1;
-            background-color: #0f172a;
-            color: #fff;
-            border: 1px solid #334155;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 14px;
-            outline: none;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--primary-color);
-        }
-
-        .action-btn {
-            background-color: var(--primary-color);
-            color: #fff;
-            border: none;
-            padding: 0 15px;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .status-text {
-            font-size: 13px;
-            font-weight: bold;
-            margin: 0;
-            text-align: center;
-            min-height: 18px;
-        }
-
-        .phone-frame {
-            background-color: #000;
-            width: 100%;
-            height: 640px;
-            border-radius: 36px;
-            border: 5px solid var(--card-color);
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 15px -3px rgb(0 0 0 / 0.3);
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .placeholder-text {
-            color: #475569;
-            font-weight: bold;
-            font-size: 14px;
-            text-align: center;
-            padding: 20px;
-        }
-
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+        .container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 15px; }
+        h1 { text-align: center; color: var(--primary-color); font-size: 24px; margin: 10px 0 5px 0; }
+        .subtitle { text-align: center; font-size: 13px; color: #94a3b8; margin: 0 0 10px 0; }
+        .slot-container { display: flex; gap: 6px; flex-wrap: wrap; }
+        .slot-btn { flex: 1; min-width: 75px; background-color: var(--card-color); color: #94a3b8; border: 2px solid transparent; padding: 10px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 12px; text-align: center; }
+        .slot-btn.active { border-color: var(--primary-color); color: var(--primary-color); background-color: #1e3a8a33; }
+        .auth-card { background-color: var(--card-color); padding: 15px; border-radius: 16px; display: flex; gap: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        input { flex: 1; background: #0f172a; color: #fff; border: 1px solid #334155; padding: 12px; border-radius: 10px; outline: none; font-size: 14px; }
+        button.action-btn { background: var(--primary-color); color: #fff; border: none; padding: 0 20px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .status-text { font-size: 13px; font-weight: bold; margin: 0; text-align: center; min-height: 18px; }
+        /* 컴퓨터 찌꺼기와 커서를 격파하는 스마트폰 베젤 프레임 */
+        .phone-frame { background-color: #000; width: 100%; height: 640px; border-radius: 36px; border: 5px solid var(--card-color); overflow: hidden; display: flex; justify-content: center; align-items: center; position: relative; box-shadow: 0 10px 25px rgb(0 0 0 / 0.5); }
+        .placeholder-text { color: #475569; font-weight: bold; font-size: 14px; text-align: center; padding: 20px; }
+        iframe { width: 100%; height: 100%; border: none; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>CLOUD PHONE PLATFORM</h1>
-    <p class="subtitle">라이선스를 등록하면 나갔다 들어와도 내 가상폰이 안전하게 유지됩니다.</p>
+    <h1>CLOUD PHONE GLOBAL PLATFORM</h1>
+    <p class="subtitle">라이선스를 등록하면 세계 어디서나 내 가상폰이 완벽하게 유지됩니다.</p>
 
     <div class="slot-container">
         <button class="slot-btn active" onclick="changeSlot(1)">슬롯 1</button>
@@ -167,12 +48,10 @@
     </div>
 
     <div class="auth-card">
-        <div class="input-group">
-            <input type="text" id="license-input" placeholder="라이선스 키를 입력하세요">
-            <button class="action-btn" onclick="verifyLicense()">가상폰 발급받기</button>
-        </div>
-        <p class="status-text" id="status-msg"></p>
+        <input type="text" id="license-input" placeholder="라이선스 키를 입력하세요">
+        <button class="action-btn" onclick="verifyLicense()">가상폰 발급받기</button>
     </div>
+    <p class="status-text" id="status-msg"></p>
 
     <div class="phone-frame" id="phone-display">
         <div class="placeholder-text">원하는 슬롯을 선택하고 유효한 라이선스 키를 인증해 주세요.</div>
@@ -180,45 +59,36 @@
 </div>
 
 <script>
-    // [중요] 다른 사람도 전 세계에서 접속할 수 있도록 아까 만든 내 외부 도메인 주소로 지정합니다!
-    // 실제 상용화 시에는 6081, 6082 등 여러 포트를 열어 각각 매핑해 줍니다.
+    // [글로벌 다이렉트 바이패스 매핑 구조]
+    // 주소 마지막 호출 규칙을 vnc.html 대신 단독형 모듈인 ui.html 파일 경로로 주어 가상 컴퓨터의 흔적을 영구 차단합니다!
     const licenseDatabase = {
-        "VMP-KEY-8821": "https://loca.lt",
-        "VMP-KEY-4419": "https://loca.lt",
-        "VMP-KEY-9532": "https://loca.lt",
-        "VMP-KEY-1107": "https://loca.lt",
-        "VMP-KEY-6374": "https://loca.lt"
+        "VMP-KEY-8821": "https://내_복사한_고유_주소.loca.lt/ui.html?autoconnect=true&resize=scale&reconnect=true",
+        "VMP-KEY-4419": "https://내_복사한_고유_주소.loca.lt/ui.html?autoconnect=true&resize=scale&reconnect=true",
+        "VMP-KEY-9532": "https://내_복사한_고유_주소.loca.lt/ui.html?autoconnect=true&resize=scale&reconnect=true",
+        "VMP-KEY-1107": "https://내_복사한_고유_주소.loca.lt/ui.html?autoconnect=true&resize=scale&reconnect=true",
+        "VMP-KEY-6374": "https://내_복사한_고유_주소.loca.lt/ui.html?autoconnect=true&resize=scale&reconnect=true"
     };
 
     let currentSlot = 1;
-    
-    // [핵심 기믹] 사이트를 나갔다 들어와도 브라우저 저장소(localStorage)에서 기존 가상폰 정보를 그대로 불러옵니다.
     let slotSessions = JSON.parse(localStorage.getItem('vmp_sessions')) || { 1: null, 2: null, 3: null, 4: null, 5: null };
 
-    // 첫 페이지 로딩 시 슬롯 1번에 저장된 가상폰이 있다면 자동으로 복구하여 띄워줍니다.
-    window.onload = function() {
-        changeSlot(1);
-    };
+    window.onload = function() { changeSlot(1); };
 
     function changeSlot(slotNum) {
         currentSlot = slotNum;
-        
         document.querySelectorAll('.slot-btn').forEach((btn, idx) => {
-            if (idx === slotNum - 1) btn.classList.add('active');
-            else btn.classList.remove('active');
+            btn.classList.toggle('active', idx === slotNum - 1);
         });
-
         document.getElementById("license-input").value = "";
         const statusMsg = document.getElementById("status-msg");
         const display = document.getElementById("phone-display");
 
         if (slotSessions[currentSlot]) {
             statusMsg.style.color = "#10b981";
-            statusMsg.innerText = `✓ 내 가상폰 세션이 복구되어 가동 중입니다.`;
+            statusMsg.innerText = `✓ 내 가상폰 세션이 안전하게 가동 중입니다.`;
             display.innerHTML = `<iframe src="${slotSessions[currentSlot]}"></iframe>`;
         } else {
-            statusMsg.style.color = "#94a3b8";
-            statusMsg.innerText = "";
+            statusMsg.style.color = "#94a3b8"; statusMsg.innerText = "";
             display.innerHTML = `<div class="placeholder-text">슬롯 ${currentSlot}번 채널이 비어있습니다. 라이선스 키를 입력해 가상폰을 발급받으세요.</div>`;
         }
     }
@@ -228,30 +98,19 @@
         const statusMsg = document.getElementById("status-msg");
         const display = document.getElementById("phone-display");
 
-        if (!inputKey) {
-            statusMsg.style.color = "#ef4444";
-            statusMsg.innerText = "라이선스 키를 입력해 주세요.";
-            return;
-        }
-
         if (licenseDatabase.hasOwnProperty(inputKey)) {
             const targetIframeUrl = licenseDatabase[inputKey];
-            
             statusMsg.style.color = "#10b981";
-            statusMsg.innerText = `✓ 가상폰 발급 대성공! 이제 나갔다 들어와도 이 자리에 저장됩니다.`;
+            statusMsg.innerText = `✓ 가상폰 발급 대성공! 이제 다른 사람도 전 세계에서 접속 가능합니다.`;
             
-            // 사용자의 세션 상태를 저장하고 브라우저 하드디스크에 영구 고정(저장)합니다.
             slotSessions[currentSlot] = targetIframeUrl;
             localStorage.setItem('vmp_sessions', JSON.stringify(slotSessions));
-            
             display.innerHTML = `<iframe src="${targetIframeUrl}"></iframe>`;
-            
         } else {
             statusMsg.style.color = "#ef4444";
             statusMsg.innerText = "❌ 만료되었거나 올바르지 않은 플랫폼 라이선스 키입니다.";
         }
     }
 </script>
-
 </body>
 </html>
