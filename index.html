@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Slot Cloud Phone</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b0e14;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .panel {
+      width: 280px;
+      background: #121722;
+      border-right: 1px solid #222a3a;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .sub {
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slot-btn {
+      width: 100%;
+      text-align: left;
+      background: #1a2232;
+      border: 1px solid #2a354b;
+      color: #e6edf3;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slot-btn.active {
+      border-color: #38bdf8;
+      background: #172a42;
+    }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #1f2937;
+      color: #9ca3af;
+    }
+    .slot-btn.active .badge {
+      background: #0284c7;
+      color: #fff;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-ghost {
+      background: #212936;
+    }
+    .btn-ghost:hover { background: #2d3748; }
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .device {
+      width: 390px;
+      height: 820px;
+      max-height: 92vh;
+      background: #000;
+      border: 10px solid #242b38;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      transition: all 0.2s ease;
+    }
+    .device.landscape {
+      width: 820px;
+      height: 390px;
+      max-width: 92vw;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #090c10;
+    }
+    @media (max-width: 768px) {
+      body { flex-direction: column; overflow: auto; height: auto; }
+      .panel { width: 100%; border-right: none; border-bottom: 1px solid #222a3a; }
+      .stage { min-height: 75vh; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="panel">
+    <div>
+      <div class="title">CLOUD PHONE x3</div>
+      <p class="sub">친구 3명용 가상 안드로이드 슬롯. 겹치지 않게 각자 다른 슬롯을 선택하세요.</p>
+    </div>
+
+    <div class="slot-list" id="slotList"></div>
+
+    <div class="actions">
+      <button class="btn" onclick="toggleRotate()">가로 / 세로 전환</button>
+      <button class="btn btn-ghost" onclick="toggleFull()">전체 화면</button>
+      <button class="btn btn-ghost" onclick="reloadFrame()">화면 새로고침</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="device" id="deviceFrame">
+      <iframe id="streamView" src="" allow="autoplay; fullscreen"></iframe>
+    </div>
+  </main>
+
+  <script>
+    const SLOTS = [
+      { id: 1, name: "슬롯 1", url: "http://YOUR_SERVER_IP:8001" },
+      { id: 2, name: "슬롯 2", url: "http://YOUR_SERVER_IP:8002" },
+      { id: 3, name: "슬롯 3", url: "http://YOUR_SERVER_IP:8003" }
+    ];
+
+    const slotListEl = document.getElementById("slotList");
+    const streamViewEl = document.getElementById("streamView");
+    const deviceFrameEl = document.getElementById("deviceFrame");
+    let currentIndex = 0;
+
+    function renderSlots() {
+      slotListEl.innerHTML = "";
+      SLOTS.forEach((slot, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "slot-btn" + (idx === currentIndex ? " active" : "");
+        btn.innerHTML = `<span>${slot.name}</span><span class="badge">${idx === currentIndex ? "선택됨" : "대기"}</span>`;
+        btn.onclick = () => selectSlot(idx);
+        slotListEl.appendChild(btn);
+      });
+    }
+
+    function selectSlot(idx) {
+      currentIndex = idx;
+      streamViewEl.src = SLOTS[idx].url;
+      renderSlots();
+    }
+
+    function toggleRotate() {
+      deviceFrameEl.classList.toggle("landscape");
+    }
+
+    function toggleFull() {
+      if (!document.fullscreenElement) {
+        deviceFrameEl.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    function reloadFrame() {
+      streamViewEl.src = SLOTS[currentIndex].url;
+    }
+
+    selectSlot(0);
+  </script>
+</body>
+</html>
